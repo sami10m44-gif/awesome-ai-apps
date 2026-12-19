@@ -541,13 +541,6 @@
       "source": "affaan-m/ecc",
       "sourceType": "github"
     },
-    "scan-github-stars": {
-      "commit": "f2af461e0d43c89e5999f8c9c4fc3671fe8b0f90",
-      "computedHash": "ef474f741dceeeb812a5b1174543bfae43ff9ea5cf7f838b6a00edf43c0e3485",
-      "skillPath": ".claude/skills/scan-github-stars/SKILL.md",
-      "source": "vinta/awesome-python",
-      "sourceType": "github"
-    },
     "coding-standards": {
       "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
       "computedHash": "7fc24f273f3203023b0e2b3d5c9d1172f5e3301ed4623859bda3399e163c1e4d",
