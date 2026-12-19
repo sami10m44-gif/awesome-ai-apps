@@ -152,15 +152,19 @@
             } elseif ($raw -match '^"(.+?\.exe)\b') {
               $setupPath = $Matches[1]
             } else {
-              $setupPath = $raw.Substring(1)
+              $setupPath = $null
             }
           } elseif ($raw -match '^(.+?\.exe)\b') {
             $setupPath = $Matches[1]
           } else {
-            $setupPath = $raw
+            $setupPath = $null
           }
-          $dirs.Add([IO.Path]::GetDirectoryName([IO.Path]::GetDirectoryName(
-              [IO.Path]::GetDirectoryName($setupPath))))
+          # Probe nothing unless an .exe path was isolated: a string that still
+          # carries arguments would derive the wrong directory.
+          if ($setupPath -and $setupPath -match '\.exe$') {
+            $dirs.Add([IO.Path]::GetDirectoryName([IO.Path]::GetDirectoryName(
+                [IO.Path]::GetDirectoryName($setupPath))))
+          }
         } catch {
         }
       }
