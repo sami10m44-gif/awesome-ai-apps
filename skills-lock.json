@@ -554,6 +554,13 @@
       "skillPath": "skills/coding-standards/SKILL.md",
       "source": "affaan-m/ecc",
       "sourceType": "github"
+    },
+    "backend-patterns": {
+      "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
+      "computedHash": "e39330205cf49940fb809109a690b87afbbca5d2e86269267abb8416d2093c15",
+      "skillPath": "skills/backend-patterns/SKILL.md",
+      "source": "affaan-m/ecc",
+      "sourceType": "github"
     }
   }
 }
