@@ -147,8 +147,13 @@
           $raw = ([string]$uninstall).Trim()
           if ($raw.StartsWith('"')) {
             $end = $raw.IndexOf('"', 1)
-            if ($end -lt 0) { $end = $raw.Length }
-            $setupPath = $raw.Substring(1, $end - 1)
+            if ($end -ge 0) {
+              $setupPath = $raw.Substring(1, $end - 1)
+            } elseif ($raw -match '^"(.+?\.exe)\b') {
+              $setupPath = $Matches[1]
+            } else {
+              $setupPath = $raw.Substring(1)
+            }
           } elseif ($raw -match '^(.+?\.exe)\b') {
             $setupPath = $Matches[1]
           } else {
