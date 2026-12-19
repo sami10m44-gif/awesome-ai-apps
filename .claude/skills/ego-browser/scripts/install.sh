@@ -94,9 +94,9 @@ assert_pkg_signature() {
 		die "package signature check failed for $APP_NAME. Download it from https://lite.ego.app/"
 	# Match the whole leaf certificate name (with or without a trailing dot),
 	# not any line that merely contains it.
-	signer_re=$(printf '%s' "$SIGNER_NAME" | sed 's/[].[*^$\\/]/\\&/g')
+	signer_re=$(printf '%s' "$SIGNER_NAME" | sed 's/[][\\.*^$+?(){}|\/]/\\&/g')
 	printf '%s\n' "$pkg_sig" |
-		grep -E "^[[:space:]]*1\. Developer ID Installer: ${signer_re}\.? \(" >/dev/null ||
+		grep -E "^[[:space:]]*1\. Developer ID Installer: ${signer_re}\.?([[:space:]]|$)" >/dev/null ||
 		die "package signature check failed for $APP_NAME. Expected publisher $SIGNER_NAME. Download it from https://lite.ego.app/"
 }
 
