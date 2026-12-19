@@ -92,7 +92,11 @@ assert_pkg_signature() {
 	# exit status before matching the publisher in its output.
 	pkg_sig=$(pkgutil --check-signature "$pkg_path" 2>&1) ||
 		die "package signature check failed for $APP_NAME. Download it from https://lite.ego.app/"
-	printf '%s\n' "$pkg_sig" | grep -F "$SIGNER_NAME" >/dev/null ||
+	# Match the whole leaf certificate name (with or without a trailing dot),
+	# not any line that merely contains it.
+	signer_re=$(printf '%s' "$SIGNER_NAME" | sed 's/[].[*^$\\/]/\\&/g')
+	printf '%s\n' "$pkg_sig" |
+		grep -E "^[[:space:]]*1\. Developer ID Installer: ${signer_re}\.? \(" >/dev/null ||
 		die "package signature check failed for $APP_NAME. Expected publisher $SIGNER_NAME. Download it from https://lite.ego.app/"
 }
 

@@ -146,7 +146,9 @@
           # Keep only the executable path; the string may carry arguments.
           $raw = ([string]$uninstall).Trim()
           if ($raw.StartsWith('"')) {
-            $setupPath = $raw.Substring(1, $raw.IndexOf('"', 1) - 1)
+            $end = $raw.IndexOf('"', 1)
+            if ($end -lt 0) { $end = $raw.Length }
+            $setupPath = $raw.Substring(1, $end - 1)
           } elseif ($raw -match '^(.+?\.exe)\b') {
             $setupPath = $Matches[1]
           } else {
