@@ -561,6 +561,13 @@
       "skillPath": "skills/backend-patterns/SKILL.md",
       "source": "affaan-m/ecc",
       "sourceType": "github"
+    },
+    "frontend-patterns": {
+      "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
+      "computedHash": "3c9ff06bd5ac5684fcaa83376dd544a116685c67e8bf6694d4fb1772488c161c",
+      "skillPath": "skills/frontend-patterns/SKILL.md",
+      "source": "affaan-m/ecc",
+      "sourceType": "github"
     }
   }
 }
