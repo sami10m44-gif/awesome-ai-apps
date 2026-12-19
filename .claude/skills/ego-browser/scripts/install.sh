@@ -70,7 +70,7 @@ cleanup() {
 # The installer signs as this organization (the Windows installer checks the
 # same name). A download that is unsigned, altered, or signed by someone else
 # is refused before anything is installed.
-SIGNER_NAME="CITRO LABS PTE. LIMITED."
+SIGNER_NAME="CITRO LABS PTE. LIMITED"
 
 assert_app_signature() {
 	app_path="$1"
@@ -88,8 +88,11 @@ assert_app_signature() {
 
 assert_pkg_signature() {
 	pkg_path="$1"
-	pkgutil --check-signature "$pkg_path" 2>&1 | grep -F "$SIGNER_NAME" \
-		>/dev/null ||
+	# pkgutil must accept the signature itself; sh has no pipefail, so check its
+	# exit status before matching the publisher in its output.
+	pkg_sig=$(pkgutil --check-signature "$pkg_path" 2>&1) ||
+		die "package signature check failed for $APP_NAME. Download it from https://lite.ego.app/"
+	printf '%s\n' "$pkg_sig" | grep -F "$SIGNER_NAME" >/dev/null ||
 		die "package signature check failed for $APP_NAME. Expected publisher $SIGNER_NAME. Download it from https://lite.ego.app/"
 }
 
@@ -182,9 +185,10 @@ install_ego_lite() {
 		die "failed to download $APP_NAME from $dmg_url"
 
 	log "Mounting installer ..."
+	# Set before attaching so cleanup detaches a partial mount if attach fails.
+	DMG_ATTACHED="1"
 	hdiutil attach "$dmg_path" -nobrowse -readonly -mountpoint "$MOUNT_DIR" \
 		>/dev/null
-	DMG_ATTACHED="1"
 
 	# Handle DMGs that contain the app bundle directly.
 	app_in_dmg=$(
