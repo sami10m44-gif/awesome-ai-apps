@@ -16,6 +16,10 @@ BEGIN
     IF pg_relation_filenode('add_column_demo') <> original_file THEN
         RAISE EXCEPTION 'Nullable ADD COLUMN unexpectedly rewrote the table';
     END IF;
+    -- This only shows that ADD COLUMN takes AccessExclusiveLock. A temp table is
+    -- private to this session, so nothing here can wait on it. On a shared table
+    -- that lock blocks every reader and writer, so set lock_timeout (for example
+    -- SET lock_timeout = '5s') before running the ALTER in production.
     IF NOT EXISTS (
         SELECT 1 FROM pg_locks
         WHERE relation = 'add_column_demo'::regclass

@@ -31,14 +31,39 @@ INSERT INTO rename_demo VALUES (3, NULL, 'stale'), (4, 'source', NULL);
 -- From here, assume all old-only writers and their transactions are drained.
 -- Every application INSERT/UPDATE supplies both columns atomically.
 UPDATE rename_demo SET username = 'dual', display_name = 'dual' WHERE id = 2;
-UPDATE rename_demo SET display_name = username
-WHERE id > 0 AND id <= 10000 AND display_name IS DISTINCT FROM username;
+-- Reconcile in id ranges. The batch size is 2 so this 4-row fixture runs two
+-- batches; use thousands of rows per batch on a real table.
+DO $$
+DECLARE
+    batch_size constant bigint := 2;
+    last_id bigint := 0;
+    max_id bigint;
+    batches integer := 0;
+BEGIN
+    SELECT max(id) INTO max_id FROM rename_demo;
+    WHILE last_id < max_id LOOP
+        UPDATE rename_demo SET display_name = username
+        WHERE id > last_id AND id <= last_id + batch_size
+          AND display_name IS DISTINCT FROM username;
+        last_id := last_id + batch_size;
+        batches := batches + 1;
+    END LOOP;
+    IF batches < 2 THEN
+        RAISE EXCEPTION 'Expected more than one batch, ran %', batches;
+    END IF;
+END $$;
 DO $$
 DECLARE
     changed_rows integer;
 BEGIN
     IF EXISTS (SELECT 1 FROM rename_demo WHERE display_name IS DISTINCT FROM username) THEN
         RAISE EXCEPTION 'Expected all values to match after reconciliation';
+    END IF;
+    -- Check the repaired values, not only that the columns agree.
+    IF NOT EXISTS (SELECT 1 FROM rename_demo WHERE id = 1 AND display_name = 'after')
+       OR NOT EXISTS (SELECT 1 FROM rename_demo WHERE id = 3 AND display_name IS NULL)
+       OR NOT EXISTS (SELECT 1 FROM rename_demo WHERE id = 4 AND display_name = 'source') THEN
+        RAISE EXCEPTION 'Reconciliation produced unexpected values';
     END IF;
     -- Rerunning a completed batch is a no-op.
     UPDATE rename_demo SET display_name = username
