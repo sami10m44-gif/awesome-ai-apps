@@ -568,6 +568,13 @@
       "skillPath": "skills/frontend-patterns/SKILL.md",
       "source": "affaan-m/ecc",
       "sourceType": "github"
+    },
+    "api-design": {
+      "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
+      "computedHash": "81d497a208fd9e18972b4a4a6fadc1a1af1de691382f02fd6d387bb505160a78",
+      "skillPath": "skills/api-design/SKILL.md",
+      "source": "affaan-m/ecc",
+      "sourceType": "github"
     }
   }
 }
