@@ -575,6 +575,13 @@
       "skillPath": "skills/api-design/SKILL.md",
       "source": "affaan-m/ecc",
       "sourceType": "github"
+    },
+    "database-migrations": {
+      "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
+      "computedHash": "95d4c7d8ed09eb1b2fd73a72703123f56f6b837f0f759f3b67be94aec883c444",
+      "skillPath": "skills/database-migrations/SKILL.md",
+      "source": "affaan-m/ecc",
+      "sourceType": "github"
     }
   }
 }
